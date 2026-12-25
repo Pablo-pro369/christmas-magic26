@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#07130f">
+
+    <meta name="description"
+        content="Uma experiência mágica de Natal. Abra seu presente e descubra uma mensagem especial!">
+
+    <title>Christmas Magic | Feliz Natal</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- CAMADAS DE EFEITOS -->
+    <div class="background-glow"></div>
+
+    <canvas id="snow"></canvas>
+    <canvas id="fireworks"></canvas>
+
+    <!-- CABEÇALHO -->
+    <header class="top">
+
+        <span class="brand">
+            ✦ CHRISTMAS MAGIC ✦
+        </span>
+
+        <span class="year">
+            25 • DEZEMBRO
+        </span>
+
+    </header>
+
+    <main class="container">
+
+        <!-- APRESENTAÇÃO -->
+        <section class="intro">
+
+            <p class="subtitle">
+                UMA ÉPOCA DE AMOR E ESPERANÇA
+            </p>
+
+            <h1>
+                Merry <span>Christmas</span>
+            </h1>
+
+            <p class="description">
+                Que a magia do Natal ilumine cada caminho,
+                renove cada esperança e encha cada coração
+                de amor, paz e felicidade.
+            </p>
+
+        </section>
+
+
+       <!-- CONTAGEM REGRESSIVA 
+        <section class="countdown-section">
+
+            <p>CONTAGEM REGRESSIVA PARA O NATAL</p>
+
+            <div class="countdown">
+
+                <div>
+                    <strong id="days">000</strong>
+                    <span>Dias</span>
+                </div>
+
+                <div>
+                    <strong id="hours">00</strong>
+                    <span>Horas</span>
+                </div>
+
+                <div>
+                    <strong id="minutes">00</strong>
+                    <span>Minutos</span>
+                </div>
+
+                <div>
+                    <strong id="seconds">00</strong>
+                    <span>Segundos</span>
+                </div>
+
+            </div>
+
+        </section> -->
+
+
+        <!-- ÁRVORE DE NATAL -->
+        <section class="tree-section">
+
+            <div class="tree-container">
+
+                <div class="star-top">✦</div>
+
+                <div class="tree" id="tree">
+
+                    <div class="tree-layer layer-1"></div>
+                    <div class="tree-layer layer-2"></div>
+                    <div class="tree-layer layer-3"></div>
+                    <div class="tree-layer layer-4"></div>
+
+                    <div class="tree-lights" id="treeLights"></div>
+
+                    <div class="tree-trunk"></div>
+
+                </div>
+
+            </div>
+
+            <div class="tree-shadow"></div>
+
+        </section>
+
+
+        <!-- PRESENTE PRINCIPAL -->
+        <section class="gift-section">
+
+            <p class="gift-hint">
+                UM PRESENTE ESPECIAL ESPERA POR VOCÊ
+            </p>
+
+            <button
+                class="gift"
+                id="gift"
+                aria-label="Abrir presente de Natal">
+
+                <span class="gift-lid"></span>
+
+                <span class="gift-bow">🎀</span>
+
+                <span class="gift-box">
+                    <span class="gift-ribbon"></span>
+                </span>
+
+            </button>
+
+            <p class="click-text" id="clickText">
+                Toque no presente para abrir
+            </p>
+
+            <div class="message" id="message" aria-live="polite">
+
+                <span class="message-star">✧</span>
+
+                <h2>
+                    O verdadeiro presente é o amor!
+                </h2>
+
+                <p>
+                    Que nunca nos faltem motivos para agradecer,
+                    pessoas para amar e sonhos para realizar.
+
+                    Que a paz, a esperança e a felicidade
+                    estejam presentes em cada lar.
+                </p>
+
+                <strong>
+                    Feliz Natal! ❤️
+                </strong>
+
+            </div>
+
+        </section>
+
+
+        <!-- PRESENTES SURPRESA -->
+        <section class="surprises">
+
+            <p class="gift-hint">
+                ESCOLHA UM PRESENTE ESPECIAL
+            </p>
+
+            <p class="surprise-description">
+                Cada presente guarda uma mensagem para você.
+            </p>
+
+            <div class="gift-grid">
+
+                <button
+                    class="surprise-gift"
+                    data-message="Que nunca falte amor, união e felicidade em sua família. ❤️">
+
+                    🎁
+                    <span>Presente 1</span>
+
+                </button>
+
+                <button
+                    class="surprise-gift"
+                    data-message="Que seus sonhos encontrem caminhos para se tornarem realidade. ✨">
+
+                    🎁
+                    <span>Presente 2</span>
+
+                </button>
+
+                <button
+                    class="surprise-gift"
+                    data-message="Que a esperança renasça e ilumine todos os seus dias. 🌟">
+
+                    🎁
+                    <span>Presente 3</span>
+
+                </button>
+
+                <button
+                    class="surprise-gift"
+                    data-message="O melhor presente é ter pessoas especiais para compartilhar a vida. ❤️">
+
+                    🎁
+                    <span>Presente 4</span>
+
+                </button>
+
+            </div>
+
+            <div
+                id="surpriseMessage"
+                class="surprise-message"
+                aria-live="polite">
+            </div>
+
+        </section>
+
+
+        <!-- BOTÕES INTERATIVOS -->
+        <section class="controls">
+
+            <button id="musicButton">
+                ♫ Ativar música
+            </button>
+
+            <button id="shareButton">
+                ↗ Compartilhar Natal
+            </button>
+
+            <button id="fireworksButton">
+                ✦ Soltar fogos
+            </button>
+
+        </section>
+
+
+        <!-- RODAPÉ -->
+        <footer>
+
+            <p>
+                Feito com carinho para celebrar a magia do Natal.
+            </p>
+
+            <span>
+                ✦ FELIZ NATAL ✦
+            </span>
+
+            <p class="developer">
+                Desenvolvido por <strong>Pablo</strong> © 2026
+            </p>
+
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

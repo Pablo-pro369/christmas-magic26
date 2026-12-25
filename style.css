@@ -1,0 +1,1020 @@
+
+/* =====================================
+   CHRISTMAS MAGIC 2.0
+   Desenvolvido por Pablo
+===================================== */
+
+
+/* CONFIGURAÇÕES GERAIS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 40%,
+            #173b2b 0%,
+            #091b14 45%,
+            #030907 100%
+        );
+
+    color: white;
+
+    font-family: Georgia, 'Times New Roman', serif;
+    text-align: center;
+
+    position: relative;
+}
+
+
+/* FUNDO ILUMINADO */
+
+.background-glow {
+    position: fixed;
+
+    width: 450px;
+    height: 450px;
+
+    background: #d8a43a;
+
+    opacity: 0.08;
+
+    filter: blur(130px);
+
+    top: 20%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    pointer-events: none;
+    z-index: 0;
+}
+
+
+/* CANVAS */
+
+#snow,
+#fireworks {
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+}
+
+#snow {
+    z-index: 5;
+}
+
+#fireworks {
+    z-index: 4;
+}
+
+
+/* CABEÇALHO */
+
+.top {
+    width: 100%;
+
+    padding: 25px 7%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    position: relative;
+    z-index: 6;
+}
+
+.brand {
+    color: #e8c77c;
+
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+.year {
+    color: #b9c7bb;
+
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+
+/* CONTEÚDO */
+
+.container {
+    width: 100%;
+    max-width: 900px;
+
+    margin: auto;
+
+    padding: 35px 20px 20px;
+
+    position: relative;
+    z-index: 2;
+}
+
+
+/* APRESENTAÇÃO */
+
+.intro {
+    animation: appear 1.5s ease both;
+}
+
+.subtitle {
+    color: #e5c77e;
+
+    font-size: 11px;
+    letter-spacing: 4px;
+
+    margin-bottom: 18px;
+}
+
+h1 {
+    font-size: clamp(42px, 8vw, 75px);
+
+    font-weight: normal;
+    letter-spacing: -2px;
+}
+
+h1 span {
+    color: #e9c879;
+    font-style: italic;
+}
+
+.description {
+    color: #d0d9d0;
+
+    max-width: 470px;
+
+    margin: 20px auto;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+
+/* CONTAGEM REGRESSIVA */
+
+.countdown-section {
+    position: relative;
+    z-index: 6;
+
+    margin: 25px auto 10px;
+    padding: 15px;
+}
+
+.countdown-section > p {
+    color: #e5c77e;
+
+    font-size: 10px;
+    letter-spacing: 3px;
+
+    margin-bottom: 15px;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+
+    gap: 12px;
+}
+
+.countdown div {
+    min-width: 65px;
+
+    padding: 12px 8px;
+
+    border: 1px solid #d7b66b66;
+
+    background: #ffffff08;
+
+    border-radius: 10px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.countdown strong {
+    font-size: 25px;
+    color: #f5d58c;
+}
+
+.countdown span {
+    font-family: Arial, sans-serif;
+
+    font-size: 10px;
+    color: #c5c5c5;
+}
+
+
+/* ÁRVORE DE NATAL */
+
+.tree-section {
+    height: 400px;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-top: 10px;
+
+    perspective: 900px;
+}
+
+.tree-container {
+    position: relative;
+
+    width: 300px;
+    height: 350px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transform-style: preserve-3d;
+
+    animation: treeFloat 4s ease-in-out infinite;
+}
+
+.tree {
+    position: relative;
+
+    width: 300px;
+    height: 330px;
+
+    transform-style: preserve-3d;
+
+    animation: treeSpin 18s linear infinite;
+
+    filter: drop-shadow(0 0 20px #d2a83c33);
+}
+
+
+/* CAMADAS DA ÁRVORE */
+
+.tree-layer {
+    position: absolute;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 0;
+    height: 0;
+
+    border-left: solid transparent;
+    border-right: solid transparent;
+    border-bottom: solid #14512e;
+
+    filter: drop-shadow(0 0 8px #1a713e55);
+}
+
+.layer-1 {
+    top: 0;
+
+    border-left-width: 48px;
+    border-right-width: 48px;
+
+    border-bottom-width: 105px;
+
+    border-bottom-color: #20703b;
+}
+
+.layer-2 {
+    top: 55px;
+
+    border-left-width: 82px;
+    border-right-width: 82px;
+
+    border-bottom-width: 125px;
+
+    border-bottom-color: #176333;
+}
+
+.layer-3 {
+    top: 115px;
+
+    border-left-width: 115px;
+    border-right-width: 115px;
+
+    border-bottom-width: 135px;
+
+    border-bottom-color: #10552b;
+}
+
+.layer-4 {
+    top: 175px;
+
+    border-left-width: 145px;
+    border-right-width: 145px;
+
+    border-bottom-width: 130px;
+
+    border-bottom-color: #0c4524;
+}
+
+
+/* TRONCO */
+
+.tree-trunk {
+    position: absolute;
+
+    width: 32px;
+    height: 43px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #58351d,
+            #a36b35,
+            #58351d
+        );
+
+    bottom: -5px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    z-index: -1;
+}
+
+
+/* ESTRELA SUPERIOR */
+
+.star-top {
+    position: absolute;
+
+    top: -10px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    z-index: 4;
+
+    font-size: 42px;
+
+    color: #ffe69a;
+
+    text-shadow:
+        0 0 15px #ffdb65,
+        0 0 40px #ffbf36;
+
+    animation: starGlow 1.5s infinite alternate;
+}
+
+
+/* LUZES DA ÁRVORE */
+
+.tree-lights {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 3;
+}
+
+.light {
+    position: absolute;
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 10px currentColor,
+        0 0 18px currentColor;
+
+    animation: blink 1.5s infinite alternate;
+}
+
+
+/* SOMBRA DA ÁRVORE */
+
+.tree-shadow {
+    position: absolute;
+
+    bottom: 5px;
+
+    width: 240px;
+    height: 25px;
+
+    background: #000;
+
+    opacity: .4;
+
+    filter: blur(18px);
+
+    border-radius: 50%;
+}
+
+
+/* PRESENTE PRINCIPAL */
+
+.gift-section {
+    padding: 25px 10px 35px;
+
+    position: relative;
+    z-index: 6;
+}
+
+.gift-hint {
+    font-size: 10px;
+
+    letter-spacing: 3px;
+
+    color: #e9c879;
+
+    margin-bottom: 15px;
+}
+
+.gift {
+    width: 115px;
+    height: 105px;
+
+    position: relative;
+
+    background: transparent;
+    border: none;
+
+    cursor: pointer;
+
+    margin: 15px auto;
+
+    display: block;
+
+    animation: giftFloat 2s ease-in-out infinite;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+.gift-box {
+    position: absolute;
+
+    bottom: 0;
+    left: 8px;
+
+    width: 100px;
+    height: 65px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #b51d2b,
+            #790e1b
+        );
+
+    border: 1px solid #edbd6c;
+
+    border-radius: 5px;
+
+    box-shadow: 0 0 25px #d82b3b55;
+}
+
+.gift-ribbon {
+    position: absolute;
+
+    height: 100%;
+    width: 17px;
+
+    background: #e6bd61;
+
+    left: 41px;
+}
+
+.gift-lid {
+    position: absolute;
+
+    top: 18px;
+    left: 2px;
+
+    width: 112px;
+    height: 22px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #e33540,
+            #9a1424
+        );
+
+    border: 1px solid #edbd6c;
+
+    border-radius: 4px;
+
+    z-index: 2;
+
+    transform-origin: left bottom;
+
+    transition: transform .8s ease;
+}
+
+.gift-bow {
+    position: absolute;
+
+    top: -8px;
+    left: 40px;
+
+    z-index: 3;
+
+    font-size: 34px;
+
+    transition: .8s;
+}
+
+
+/* PRESENTE ABERTO */
+
+.gift.open .gift-lid {
+    transform: translate(-25px, -45px) rotate(-35deg);
+}
+
+.gift.open .gift-bow {
+    transform: translate(15px, -65px) rotate(25deg);
+
+    opacity: 0;
+}
+
+.click-text {
+    font-family: Arial, sans-serif;
+
+    color: #c9c9c9;
+
+    font-size: 12px;
+
+    margin-top: 10px;
+}
+
+
+/* MENSAGEM DO PRESENTE */
+
+.message {
+    max-width: 480px;
+
+    margin: 30px auto;
+
+    padding: 25px;
+
+    border: 1px solid #caa65c77;
+
+    border-radius: 15px;
+
+    background: #ffffff08;
+
+    backdrop-filter: blur(12px);
+
+    opacity: 0;
+
+    transform: translateY(20px) scale(.95);
+
+    max-height: 0;
+
+    overflow: hidden;
+
+    transition: .9s ease;
+}
+
+.message.show {
+    opacity: 1;
+
+    transform: translateY(0) scale(1);
+
+    max-height: 400px;
+}
+
+.message-star {
+    color: #f4d17f;
+    font-size: 28px;
+}
+
+.message h2 {
+    color: #f1d18a;
+
+    font-size: 23px;
+
+    margin: 10px 0 15px;
+}
+
+.message p {
+    font-family: Arial, sans-serif;
+
+    font-size: 13px;
+    line-height: 1.9;
+
+    color: #e1e6df;
+}
+
+.message strong {
+    display: block;
+
+    color: #f2ce80;
+
+    margin-top: 18px;
+
+    font-size: 18px;
+}
+
+
+/* PRESENTES SURPRESA */
+
+.surprises {
+    position: relative;
+    z-index: 6;
+
+    padding: 30px 10px;
+}
+
+.surprise-description {
+    color: #c9c9c9;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 12px;
+
+    margin: 10px 0 20px;
+}
+
+.gift-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 12px;
+
+    max-width: 500px;
+
+    margin: 20px auto;
+}
+
+.surprise-gift {
+    border: 1px solid #d7b66b66;
+
+    border-radius: 12px;
+
+    padding: 15px 5px;
+
+    background: #ffffff09;
+
+    color: white;
+
+    cursor: pointer;
+
+    font-size: 32px;
+
+    transition: .3s;
+}
+
+.surprise-gift span {
+    display: block;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 10px;
+
+    color: #e5c77e;
+
+    margin-top: 8px;
+}
+
+.surprise-gift:hover {
+    transform: translateY(-8px) rotate(5deg);
+
+    background: #b38a3633;
+
+    box-shadow: 0 0 20px #e5c77e44;
+}
+
+.surprise-gift.opened {
+    background: #d7b66b22;
+
+    border-color: #e5c77e;
+}
+
+.surprise-message {
+    max-width: 450px;
+
+    margin: 15px auto;
+
+    padding: 20px;
+
+    color: #f5d58c;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 14px;
+    line-height: 1.8;
+
+    opacity: 0;
+
+    transform: translateY(10px);
+
+    transition: .4s;
+}
+
+.surprise-message.show {
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+
+/* BOTÕES */
+
+.controls {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    padding: 15px 10px 35px;
+
+    position: relative;
+    z-index: 7;
+}
+
+.controls button {
+    border: 1px solid #d7b66b88;
+
+    background: #ffffff0d;
+
+    color: #f5d58c;
+
+    padding: 13px 18px;
+
+    border-radius: 30px;
+
+    cursor: pointer;
+
+    font-size: 12px;
+
+    transition: .3s;
+}
+
+.controls button:hover {
+    background: #d7b66b22;
+
+    box-shadow: 0 0 18px #e5c77e44;
+
+    transform: translateY(-3px);
+}
+
+button:focus-visible {
+    outline: 2px solid #f5d58c;
+
+    outline-offset: 4px;
+}
+
+
+/* RODAPÉ */
+
+footer {
+    padding: 25px 10px;
+
+    border-top: 1px solid #ffffff15;
+
+    font-family: Arial, sans-serif;
+
+    color: #aeb9ad;
+
+    font-size: 11px;
+
+    line-height: 2;
+
+    position: relative;
+    z-index: 6;
+}
+
+footer span {
+    color: #e5c77e;
+
+    letter-spacing: 3px;
+}
+
+.developer {
+    margin-top: 18px;
+
+    font-size: 12px;
+
+    color: #aeb9ad;
+
+    letter-spacing: 1px;
+}
+
+.developer strong {
+    color: #e5c77e;
+}
+
+
+/* ANIMAÇÕES */
+
+@keyframes blink {
+    from {
+        opacity: .3;
+        transform: scale(.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.3);
+    }
+}
+
+@keyframes starGlow {
+    from {
+        text-shadow: 0 0 10px #ffdb65;
+    }
+
+    to {
+        text-shadow:
+            0 0 30px #ffdb65,
+            0 0 60px #ffbf36;
+    }
+}
+
+@keyframes treeSpin {
+    from {
+        transform: rotateY(0deg);
+    }
+
+    to {
+        transform: rotateY(360deg);
+    }
+}
+
+@keyframes treeFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes giftFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 600px) {
+
+    .top {
+        padding: 20px 15px;
+    }
+
+    .brand {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .year {
+        font-size: 9px;
+    }
+
+    .container {
+        padding: 30px 15px 15px;
+    }
+
+    .description {
+        font-size: 13px;
+        max-width: 330px;
+    }
+
+    .tree-section {
+        height: 350px;
+    }
+
+    .tree-container {
+        transform: scale(.85);
+    }
+
+    .countdown {
+        gap: 6px;
+    }
+
+    .countdown div {
+        min-width: 58px;
+        padding: 10px 5px;
+    }
+
+    .countdown strong {
+        font-size: 21px;
+    }
+
+    .countdown span {
+        font-size: 9px;
+    }
+
+    .message {
+        padding: 20px 15px;
+    }
+
+    .message h2 {
+        font-size: 20px;
+    }
+
+    .message p {
+        font-size: 12px;
+    }
+
+    .gift-grid {
+        grid-template-columns: repeat(2, 1fr);
+
+        max-width: 280px;
+    }
+
+    .surprise-gift {
+        padding: 18px 5px;
+    }
+
+    .controls {
+        flex-direction: column;
+    }
+
+    .controls button {
+        width: min(100%, 260px);
+    }
+}
+
+@media (max-width: 360px) {
+
+    .tree-container {
+        transform: scale(.72);
+    }
+
+    .tree-section {
+        height: 320px;
+    }
+
+    h1 {
+        font-size: 40px;
+    }
+
+    .countdown {
+        gap: 4px;
+    }
+
+    .countdown div {
+        min-width: 52px;
+    }
+}
+
+
+/* REDUÇÃO DE MOVIMENTO */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+
+}
